@@ -27,7 +27,7 @@ const CLD = "https://res.cloudinary.com/drjzvwjat/image/upload";
 const SITE = "https://viscoglobalgroup.com";
 
 export const images = {
-  logo: `${SITE}/logo.png`,
+  logo: "/images/visco-logo.png",
   heroSlides: [
     `${CLD}/v1768028689/business-site/home/y3syiswukltgbdw2sjqt.jpg`,
     `${CLD}/v1768028716/business-site/home/xwnldypmqqkye1b5byrl.jpg`,
