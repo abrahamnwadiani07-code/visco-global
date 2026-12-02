@@ -1,6 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import { Facebook, Linkedin, Twitter, Instagram, Phone, Mail, MapPin } from "lucide-react";
-import { businesses, companyInfo } from "@/lib/data";
+import { Phone, Mail } from "lucide-react";
+import { businesses, companyInfo, images } from "@/lib/data";
 
 export default function Footer() {
   return (
@@ -10,38 +12,39 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">V</span>
-              </div>
+              <img
+                src={images.logo}
+                alt="Visco Group"
+                className="w-10 h-10"
+              />
               <div>
                 <span className="font-heading font-bold text-lg block">
                   {companyInfo.shortName}
                 </span>
-                <span className="text-xs text-white/60">of Companies</span>
+                <span className="text-xs text-accent">Of Companies Limited</span>
               </div>
             </div>
-            <p className="text-white/70 text-sm leading-relaxed">
-              A unified group building trusted and future-ready businesses across
-              healthcare, retail, hospitality, and real estate in Nigeria.
+            <p className="text-white/60 text-sm leading-relaxed">
+              A unified group building trusted and future-ready businesses
             </p>
           </div>
 
           {/* Company */}
           <div>
-            <h4 className="font-heading font-semibold text-accent mb-4">
+            <h4 className="font-heading font-semibold text-white mb-6">
               Company
             </h4>
             <ul className="space-y-3">
               {[
-                { href: "/about", label: "Who We Are" },
-                { href: "/approach", label: "Our Approach" },
-                { href: "/blog", label: "Blog" },
-                { href: "/contact", label: "Contact Us" },
+                { href: "/about", label: "Who we are" },
+                { href: "/about", label: "Our businesses" },
+                { href: "/approach", label: "Our approach" },
+                { href: "/contact", label: "Contact us" },
               ].map((link) => (
-                <li key={link.href}>
+                <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-white/70 hover:text-accent text-sm transition-colors"
+                    className="text-white/60 hover:text-accent text-sm transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -52,15 +55,15 @@ export default function Footer() {
 
           {/* Businesses */}
           <div>
-            <h4 className="font-heading font-semibold text-accent mb-4">
-              Our Businesses
+            <h4 className="font-heading font-semibold text-white mb-6">
+              Our businesses
             </h4>
             <ul className="space-y-3">
               {businesses.map((biz) => (
                 <li key={biz.slug}>
                   <Link
                     href={`/businesses/${biz.slug}`}
-                    className="text-white/70 hover:text-accent text-sm transition-colors"
+                    className="text-white/60 hover:text-accent text-sm transition-colors"
                   >
                     {biz.shortName}
                   </Link>
@@ -71,19 +74,15 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-heading font-semibold text-accent mb-4">
+            <h4 className="font-heading font-semibold text-white mb-6">
               Contact
             </h4>
             <ul className="space-y-3">
-              <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-accent mt-0.5 shrink-0" />
-                <span className="text-white/70 text-sm">{companyInfo.address}</span>
-              </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-accent shrink-0" />
                 <a
                   href={`tel:${companyInfo.phone}`}
-                  className="text-white/70 hover:text-accent text-sm transition-colors"
+                  className="text-white/60 hover:text-accent text-sm transition-colors"
                 >
                   {companyInfo.phone}
                 </a>
@@ -92,7 +91,7 @@ export default function Footer() {
                 <Mail className="w-4 h-4 text-accent shrink-0" />
                 <a
                   href={`mailto:${companyInfo.email}`}
-                  className="text-white/70 hover:text-accent text-sm transition-colors"
+                  className="text-white/60 hover:text-accent text-sm transition-colors"
                 >
                   {companyInfo.email}
                 </a>
@@ -102,24 +101,10 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-white/50 text-sm">
-            &copy; {new Date().getFullYear()} {companyInfo.name}. All rights reserved.
+        <div className="mt-12 pt-8 border-t border-white/10 text-center">
+          <p className="text-white/40 text-sm">
+            &copy; 2025 {companyInfo.name}
           </p>
-          <div className="flex items-center gap-4">
-            <a href={companyInfo.socials.facebook} target="_blank" rel="noopener" className="text-white/50 hover:text-accent transition-colors">
-              <Facebook className="w-5 h-5" />
-            </a>
-            <a href={companyInfo.socials.linkedin} target="_blank" rel="noopener" className="text-white/50 hover:text-accent transition-colors">
-              <Linkedin className="w-5 h-5" />
-            </a>
-            <a href={companyInfo.socials.twitter} target="_blank" rel="noopener" className="text-white/50 hover:text-accent transition-colors">
-              <Twitter className="w-5 h-5" />
-            </a>
-            <a href={companyInfo.socials.instagram} target="_blank" rel="noopener" className="text-white/50 hover:text-accent transition-colors">
-              <Instagram className="w-5 h-5" />
-            </a>
-          </div>
         </div>
       </div>
     </footer>
