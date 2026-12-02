@@ -63,26 +63,37 @@ export async function fetchStoreProducts(
   mapping: StoreMapping
 ): Promise<{ products: Product[]; categories: StoreCategory[] }> {
   try {
-    if (mapping.type === "restaurant") {
-      // Restaurant: fetch from BFM public vendors API — all NG meal vendors
-      return await fetchMealProducts();
+    // All stores: fetch from BFM public vendor endpoint by slug (includes menu + images)
+    if (mapping.vendorSlug) {
+      const vendorProducts = await fetchVendorBySlug(mapping.vendorSlug);
+      if (vendorProducts.products.length > 0) return vendorProducts;
     }
 
-    if (mapping.type === "supermarket") {
-      // Supermarket: try plaza vendor first, then fall back to public grocery API
+    // Fallback: try plaza API
+    if (mapping.vendorId && PLAZA_KEY) {
       const plaza = await fetchPlazaProducts(mapping.vendorId);
       if (plaza.products.length > 0) return plaza;
-      return await fetchGroceryProducts();
-    }
-
-    // Pharmacy: plaza vendor only
-    if (mapping.vendorId && PLAZA_KEY) {
-      return await fetchPlazaProducts(mapping.vendorId);
     }
 
     return getDemoProducts(mapping);
   } catch {
     return getDemoProducts(mapping);
+  }
+}
+
+// Fetch vendor menu by slug — returns items WITH images from BFM
+async function fetchVendorBySlug(slug: string): Promise<{ products: Product[]; categories: StoreCategory[] }> {
+  try {
+    const res = await fetch(`${BFM_API_URL}/api/vendors/${slug}`, { headers: HEADERS });
+    if (!res.ok) return { products: [], categories: [] };
+    const data = await res.json();
+    if (!data.success) return { products: [], categories: [] };
+    const items = data.data?.menu || [];
+    if (!items.length) return { products: [], categories: [] };
+    const products = items.map((i: Record<string, unknown>) => mapItem(i));
+    return { products, categories: buildCategories(products) };
+  } catch {
+    return { products: [], categories: [] };
   }
 }
 

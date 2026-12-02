@@ -36,9 +36,9 @@ export const storeMappings: Record<string, StoreMapping> = {
   },
   "restaurant-services": {
     slug: "restaurant-services",
-    vendorId: "47927861-31b1-4624-84d5-7bdfcfd45e7c",
-    vendorSlug: "visco-restaurant-lounge",
-    businessName: "Visco Restaurant & Lounge",
+    vendorId: "8f00b71e-46e5-4eed-9e00-a8e6268f5718",
+    vendorSlug: "virelo-restaurant-and-lounge",
+    businessName: "Virelo Restaurant and Lounge",
     type: "restaurant",
     currency: "NGN",
     currencySymbol: "\u20A6",
