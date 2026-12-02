@@ -115,24 +115,25 @@ async function fetchMealProducts(): Promise<{ products: Product[]; categories: S
   const vendors = data.data || [];
   if (!vendors.length) return getDemoProducts({ type: "restaurant" } as StoreMapping);
 
-  // Fetch menus from top vendors (ones most likely to have images)
+  // Fetch menus from top vendors using slug (detail endpoint includes menu + images)
   const allProducts: Product[] = [];
   const fetched = new Set<string>();
 
-  // Fetch up to 5 vendors in parallel
-  const topVendors = vendors.slice(0, 8);
+  // Fetch up to 8 vendors in parallel using their slugs
+  const topVendors = vendors.filter((v: Record<string, unknown>) => v.slug).slice(0, 8);
   const menuPromises = topVendors.map(async (v: Record<string, unknown>) => {
     try {
       const menuRes = await fetch(
-        `${BFM_API_URL}/api/vendors/${v.id}/menu`,
+        `${BFM_API_URL}/api/vendors/${v.slug}`,
         { headers: HEADERS }
       );
       if (!menuRes.ok) return [];
       const menuData = await menuRes.json();
-      const items = menuData.data?.menu || menuData.data || [];
+      if (!menuData.success) return [];
+      const items = menuData.data?.menu || [];
       return items
         .filter((i: Record<string, unknown>) => {
-          // Only items with images, skip duplicates
+          // Only items with images, skip duplicates by name
           const img = (i.image_url as string) || (i.image as string) || "";
           const key = (i.name as string).toLowerCase();
           if (!img || fetched.has(key)) return false;
