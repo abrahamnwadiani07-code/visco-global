@@ -11,32 +11,22 @@ export default function CheckoutPage() {
   const [redirecting, setRedirecting] = useState(false);
   const [error, setError] = useState("");
 
-  const handleCheckout = async () => {
+  const handleCheckout = () => {
     if (items.length === 0) return;
     setRedirecting(true);
     setError("");
     try {
-      const res = await fetch(`${BFM_API_URL}/api/plaza/public/prepare-checkout`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Plaza-Key": PLAZA_KEY, "X-Country-Code": "NG" },
-        body: JSON.stringify({
-          items: items.map((i) => ({
-            id: i.id, name: i.name, price: i.price, qty: i.quantity,
-            image: i.image || "", vendor_id: i.vendorId || "",
-          })),
-          vendor_id: null,
-          return_url: window.location.origin,
-          source_url: window.location.origin,
-          source_name: "Visco Group",
-        }),
+      const cartData = items.map((i) => ({
+        id: i.id, name: i.name, price: i.price, qty: i.quantity,
+        image: i.image || "", vendor_id: i.vendorId || "",
+      }));
+      const encoded = btoa(encodeURIComponent(JSON.stringify(cartData)));
+      const params = new URLSearchParams({
+        vendor_cart: encoded,
+        vendor_id: items[0]?.vendorId || "",
+        vendor_name: "Visco Group",
       });
-      const data = await res.json();
-      if (data.success && data.data?.checkout_url) {
-        window.location.href = data.data.checkout_url;
-      } else {
-        setError(data.error || "Could not start checkout.");
-        setRedirecting(false);
-      }
+      window.location.href = `https://www.bestfoodmarket.com/ng/vendor-checkout?${params.toString()}`;
     } catch {
       setError("Connection error. Please try again.");
       setRedirecting(false);
